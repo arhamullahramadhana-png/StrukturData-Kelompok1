@@ -65,3 +65,65 @@ bool tambahdata(Buku data[], int &n) {
     cout << "Data berhasil ditambahkan." << endl;
     return true;
 }
+
+// ======================= SORTING & SEARCHING =======================
+void bubbleSortKode(Buku data[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (data[j].kode > data[j + 1].kode) {
+                Buku temp = data[j];
+                data[j] = data[j + 1];
+                data[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int binarySearchKode(Buku data[], int n, int kode) {
+    int kiri = 0, kanan = n - 1;
+    while (kiri <= kanan) {
+        int mid = (kiri + kanan) / 2;
+        if (data[mid].kode == kode) return mid;
+        else if (data[mid].kode < kode) kiri = mid + 1;
+        else kanan = mid - 1;
+    }
+    return -1;
+}
+
+void menuSortingSearching(Buku data[], int n, bool &sudahUrut) {
+    int pilih;
+    do {
+        cout << "\n--- SORTING DAN SEARCHING ---" << endl;
+        cout << "1. Urutkan data (Bubble Sort)" << endl;
+        cout << "2. Cari data berdasarkan Kode (Binary Search)" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
+
+        if (pilih == 1) {
+            bubbleSortKode(data, n);
+            sudahUrut = true;
+            cout << "\nData setelah diurutkan berdasarkan kode:" << endl;
+            tampilkanData(data, n);
+        } else if (pilih == 2) {
+            if (!sudahUrut) {
+                cout << "Data belum diurutkan" << endl;
+            } else {
+                int kode;
+                cout << "Masukkan kode buku: ";
+                cin >> kode;
+                int idx = binarySearchKode(data, n, kode);
+                if (idx == -1) {
+                    cout << "Kode buku tidak ditemukan" << endl;
+                } else {
+                    cout << "Indeks     : " << idx << endl;
+                    cout << "Judul      : " << data[idx].judul << endl;
+                    cout << "Stok       : " << data[idx].stok << endl;
+                    cout << "Tahun terbit: " << data[idx].tahun << endl;
+                }
+            }
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
+    } while (pilih != 0);
+}
