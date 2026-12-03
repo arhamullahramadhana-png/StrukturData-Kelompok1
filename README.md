@@ -6,19 +6,19 @@ Kasus 1 – Data Buku Perpustakaan (C++)
 
 | No | Nama | NIM |
 |----|------|-----|
-| 1 | Anggota 1 | NIM |
-| 2 | Anggota 2 | NIM |
-| 3 | Anggota 3 | NIM |
-| 4 | Anggota 4 | NIM |
+| 1 | Nurul Azizah | 250209500028 |
+| 2 | Dina Efriana | 250209500022 |
+| 3 | M. Arhamullah Ramdhan | 250209501005 |
+| 4 | Ahmad al-farisi | 25020950100 |
 
 ## Pembagian Tugas
 
 | Anggota | Bagian | Fungsi yang dikerjakan |
 |---------|--------|------------------------|
-| Anggota 1 | Soal 1–2 | `struct Buku`, array 20 elemen + 8 data awal, `tampilkanData()`, `tambahdata()`, `cariLinear()` |
-| Anggota 2 | Soal 3 | Menu utama di `main()` (menu 1, 2, 3, 4, 0), integrasi submenu, pesan "Program selesai" |
-| Anggota 3 | Soal 4 | `bubbleSortKode()`, `binarySearchKode()` (iteratif), `menuSortingSearching()`, flag `sudahUrut` |
-| Anggota 4 | Soal 5 | `struct StackBuku`, `initStack()`, `push()`, `pop()`, `peek()`, `tampilkanStack()`, `menuStack()` |
+| Nurul Azizah | Soal 1–2 | `struct Buku`, array 20 elemen + 8 data awal, `tampilkanData()`, `tambahdata()`, `cariLinear()` |
+| Dina Efriana | Soal 3 | Menu utama di `main()` (menu 1, 2, 3, 4, 0), integrasi submenu, pesan "Program selesai" |
+| M. Arhamullah Ramdhan | Soal 4 | `bubbleSortKode()`, `binarySearchKode()` (iteratif), `menuSortingSearching()`, flag `sudahUrut` |
+| Ahmad al-farisi | Soal 5 | `struct StackBuku`, `initStack()`, `push()`, `pop()`, `peek()`, `tampilkanStack()`, `menuStack()` |
 
 ## Struktur Folder
 
