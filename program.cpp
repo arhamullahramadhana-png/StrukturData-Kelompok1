@@ -211,3 +211,50 @@ void menuStack(Buku data[], int n, StackBuku &s) {
         }
     } while (pilih != 0);
 }
+
+
+// ======================= MAIN =======================
+int main() {
+    Buku data[KAPASITAS] = {
+        {207, "Kamus Bahasa Inggris", 10, 2021},
+        {203, "Algoritma Pemrograman", 5, 2023},
+        {210, "Basis Data", 7, 2020},
+        {201, "Jaringan Komputer", 9, 2022},
+        {208, "Sistem Operasi", 4, 2024},
+        {205, "Kalkulus Dasar", 12, 2019},
+        {202, "Fisika Terapan", 6, 2021},
+        {209, "Elektronika Dasar", 3, 2023}
+    };
+    int jumlah = 8;
+    bool sudahUrut = false;
+    StackBuku stack;
+    initStack(stack);
+
+    cout << "Data awal:" << endl;
+    tampilkanData(data, jumlah);
+
+    int pilih;
+    do {
+        cout << "\n===== MENU DATA BUKU PERPUSTAKAAN =====" << endl;
+        cout << "1. Tampilkan data" << endl;
+        cout << "2. Sorting dan Searching" << endl;
+        cout << "3. Stack" << endl;
+        cout << "4. Tambah data" << endl;
+        cout << "0. Keluar" << endl;
+        cout << "Pilih menu: ";
+        cin >> pilih;
+
+        switch (pilih) {
+            case 1: tampilkanData(data, jumlah); break;
+            case 2: menuSortingSearching(data, jumlah, sudahUrut); break;
+            case 3: menuStack(data, jumlah, stack); break;
+            case 4:
+                if (tambahdata(data, jumlah)) sudahUrut = false; // urutan bisa rusak
+                break;
+            case 0: cout << "Program selesai" << endl; break;
+            default: cout << "Pilihan tidak valid." << endl;
+        }
+    } while (pilih != 0);
+
+    return 0;
+}
