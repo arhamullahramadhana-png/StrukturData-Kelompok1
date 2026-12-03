@@ -25,13 +25,17 @@ Kasus 1 – Data Buku Perpustakaan (C++)
 ```
 StrukturData-Kelompok1/
 ├── kasus1_buku.cpp
-├── screenshot/
-│   ├── 01_data_awal.png
-│   ├── 02_cari_sebelum_urut.png
-│   ├── 03_bubble_sort.png
-│   ├── 04_search_209.png
-│   ├── 05_search_206.png
-│   └── 06_skenario_stack.png
+├── Screenshoot/
+│   ├── 01 Data_awal.png
+│   ├── 02 cari_sebelum_urut.png
+│   ├── 03 bubble_sort.png
+│   ├── 04 search_209.png
+│   ├── 05 search_206.png
+│   ├── 06 stack_push_tidak_ditemukan.png
+│   ├── 07 stack_push_berhasil.png
+│   ├── 08 stack_penuh.png
+│   ├── 09 stack_pop_peek_tampil.png
+│   └── 10 stack_pop_sampai_kosong.png
 └── README.md
 ```
 
