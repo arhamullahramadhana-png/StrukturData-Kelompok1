@@ -9,7 +9,7 @@ Kasus 1 – Data Buku Perpustakaan (C++)
 | 1 | Nurul Azizah | 250209500028 |
 | 2 | Dina Efriana | 250209500022 |
 | 3 | M. Arhamullah Ramdhan | 250209501005 |
-| 4 | Ahmad al-farisi | 25020950100 |
+| 4 | Ahmad Al-Farisi | 250209501018 |
 
 ## Pembagian Tugas
 
@@ -18,7 +18,7 @@ Kasus 1 – Data Buku Perpustakaan (C++)
 | Nurul Azizah | Soal 1–2 | `struct Buku`, array 20 elemen + 8 data awal, `tampilkanData()`, `tambahdata()`, `cariLinear()` |
 | Dina Efriana | Soal 3 | Menu utama di `main()` (menu 1, 2, 3, 4, 0), integrasi submenu, pesan "Program selesai" |
 | M. Arhamullah Ramdhan | Soal 4 | `bubbleSortKode()`, `binarySearchKode()` (iteratif), `menuSortingSearching()`, flag `sudahUrut` |
-| Ahmad al-farisi | Soal 5 | `struct StackBuku`, `initStack()`, `push()`, `pop()`, `peek()`, `tampilkanStack()`, `menuStack()` |
+| Ahmad Al-Farisi | Soal 5 | `struct StackBuku`, `initStack()`, `push()`, `pop()`, `peek()`, `tampilkanStack()`, `menuStack()` |
 
 ## Struktur Folder
 
