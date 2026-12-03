@@ -127,3 +127,87 @@ void menuSortingSearching(Buku data[], int n, bool &sudahUrut) {
         }
     } while (pilih != 0);
 }
+
+// ======================= STACK =======================
+void initStack(StackBuku &s) { s.top = -1; }
+
+bool push(StackBuku &s, Buku b) {
+    if (s.top == KAP_STACK - 1) {
+        cout << "Stack penuh" << endl;
+        return false;
+    }
+    s.top++;
+    s.item[s.top] = b;
+    return true;
+}
+
+bool pop(StackBuku &s, Buku &out) {
+    if (s.top == -1) {
+        cout << "Stack kosong" << endl;
+        return false;
+    }
+    out = s.item[s.top];
+    s.top--;
+    return true;
+}
+
+bool peek(StackBuku &s, Buku &out) {
+    if (s.top == -1) {
+        cout << "Stack kosong" << endl;
+        return false;
+    }
+    out = s.item[s.top];
+    return true;
+}
+
+void tampilkanStack(StackBuku &s) {
+    if (s.top == -1) {
+        cout << "Stack kosong" << endl;
+        return;
+    }
+    cout << "Isi stack (top ke bottom):" << endl;
+    for (int i = s.top; i >= 0; i--) {
+        cout << (i == s.top ? "[TOP] " : "      ")
+             << s.item[i].kode << " | " << s.item[i].judul << " | stok "
+             << s.item[i].stok << " | " << s.item[i].tahun << endl;
+    }
+}
+
+void menuStack(Buku data[], int n, StackBuku &s) {
+    int pilih;
+    do {
+        cout << "\n--- STACK ---" << endl;
+        cout << "1. Push (input Kode)" << endl;
+        cout << "2. Pop" << endl;
+        cout << "3. Peek" << endl;
+        cout << "4. Tampilkan stack" << endl;
+        cout << "0. Kembali" << endl;
+        cout << "Pilih: ";
+        cin >> pilih;
+
+        if (pilih == 1) {
+            int kode;
+            cout << "Masukkan kode buku: ";
+            cin >> kode;
+            int idx = cariLinear(data, n, kode);
+            if (idx == -1) {
+                cout << "Data tidak ditemukan" << endl;
+            } else if (push(s, data[idx])) {
+                cout << "Push berhasil: " << data[idx].kode << " - "
+                     << data[idx].judul << endl;
+            }
+        } else if (pilih == 2) {
+            Buku b;
+            if (pop(s, b))
+                cout << "Data dikeluarkan: " << b.kode << " - " << b.judul << endl;
+        } else if (pilih == 3) {
+            Buku b;
+            if (peek(s, b))
+                cout << "Data di top: " << b.kode << " - " << b.judul << endl;
+        } else if (pilih == 4) {
+            tampilkanStack(s);
+        } else if (pilih != 0) {
+            cout << "Pilihan tidak valid." << endl;
+        }
+    } while (pilih != 0);
+}
